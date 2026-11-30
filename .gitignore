@@ -18,4 +18,5 @@ Thumbs.db
 
 # Build files
 dist/
-build/
+build/git rm -r --cached node_modules
+git rm --cached .env

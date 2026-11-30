@@ -5,36 +5,54 @@
             <div class="col-8 offset-2">
                 <br>
                 <h3>Create a New Listing</h3>
-                <form method="post" action="/listings">
+                <form method="post" action="/listings" data-bs-validate novalidate class="needs-validation">
                     <div class="mb-3">
                         <label for="title" class="form-label">Title</label>
-                        <input name="title" placeholder="Enter your Title" class="form-control">
+                        <input name="title" placeholder="Enter your Title" required class="form-control">
+                        <div class="invalid-feedback">
+                            Please enter a title.
+                        </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="description" class="form-label">Description</label>
-                        <textarea name="description" placeholder="Enter your Description"
+                        <textarea name="description" placeholder="Enter your Description" required
                             class="form-control"></textarea>
+                        <div class="invalid-feedback">
+                            Please enter a description.
+                        </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="image" class="form-label">Image</label>
-                        <input name="image" placeholder="Add img link" class="form-control">
+                        <input name="image" placeholder="Add img link" required class="form-control">
+                        <div class="invalid-feedback">
+                            Please add Image.
+                        </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="price" class="form-label">Price</label>
-                        <input name="price" placeholder="Enter your Price" class="form-control">
+                        <input name="price" placeholder="Enter your Price" required class="form-control">
+                        <div class="invalid-feedback">
+                            Please add a price.
+                        </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="location" class="form-label">Location</label>
-                        <input name="location" placeholder="Enter your Location" class="form-control">
+                        <input name="location" placeholder="Enter your Location" required class="form-control">
+                        <div class="invalid-feedback">
+                            Please enter a location.
+                        </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="country" class="form-label">Country</label>
-                        <input name="country" placeholder="Enter your Country" class="form-control">
+                        <input name="country" placeholder="Enter your Country" required class="form-control">
+                        <div class="invalid-feedback">
+                            Please enter a country.
+                        </div>
                     </div>
                     <br>
                     <button class="btn btn-dark">Submit</button>
@@ -45,5 +63,3 @@
         </div>
 
     </body>
-
-    </html>
