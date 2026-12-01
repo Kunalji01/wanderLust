@@ -6,6 +6,7 @@ const methodOverride = require('method-override');
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
+const {listingSchema} = require("./schema.js");
 
 
 const app = express();
@@ -29,6 +30,16 @@ async function main() {
 app.get("/", (req, res) => {
     res.send("working");
 });
+
+const validateListing = (req,res,next)=>{
+    let {error} = listingSchema.validate(req.body);
+    
+    if(error){
+        throw new ExpressError(400,error)
+    }else{
+        next();
+    }
+}
 
 // app.get("/testSample", async(req,res)=>{
 //     let sampleData = new Listing({
@@ -71,17 +82,12 @@ app.get("/listings/:id",  wrapAsync(async (req, res) => {
 
 
 // create route 
-app.post("/listings", wrapAsync(async (req, res, next) => {
-    if(!req.body.listing){
-        throw new ExpressError(400,"Bad Request");
-    }
+app.post("/listings",validateListing, wrapAsync(async (req, res, next) => {
     
     let listing = req.body;
     await Listing.insertMany(listing);
     res.redirect("/listings")
     
-
-
 }));
 
 // edit route 
@@ -94,7 +100,7 @@ app.get("/listings/:id/edit", wrapAsync(async (req, res) => {
 
 // update route 
 
-app.put("/listings/:id", wrapAsync(async (req, res) => {
+app.put("/listings/:id",validateListing, wrapAsync(async (req, res) => {
     let { id } = req.params;
     let listing = req.body;
     await Listing.findByIdAndUpdate(id, listing);
@@ -115,7 +121,7 @@ app.all("/{*splat}",(req,res,next)=>{
 
 app.use((err, req, res, next) => {
     let {statusCode = 500,message = "Something went wrong"} = err;
-    res.status(statusCode).send(message);
+    res.status(statusCode).render("error.ejs",{message});
 })
 
 app.listen(8080, () => {
