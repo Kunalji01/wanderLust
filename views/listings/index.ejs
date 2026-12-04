@@ -6,7 +6,7 @@
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 offset-2 ">
             <% for(let list of allListing) {%>
-                <div class="card col" style="width: 20rem;">
+                <div class="card col card-listing" style="width: 20rem;">
 
                     <a href="/listings/<%=list._id%>" class="listing-link">
                         <img class="card-img-top" src="<%= list.image %>" alt="listing_img"

@@ -83,7 +83,7 @@ app.get("/listings/new", (req, res) => {
 
 app.get("/listings/:id",  wrapAsync(async (req, res) => {
     let { id } = req.params;
-    const listing = await Listing.findById(id);
+    const listing = await Listing.findById(id).populate("reviews");
     // console.log(listing);
 
     res.render("listings/show.ejs", { listing });
@@ -140,6 +140,17 @@ app.post("/listings/:id/review",validateReview , wrapAsync(async(req,res)=>{
     res.redirect(`/listings/${id}`)
 
 
+}))
+
+// delete review
+
+app.delete("/listings/:id/reviews/:reviewID", wrapAsync(async(req,res)=>{
+    let {id, reviewID} = req.params;
+
+    await Listing.findByIdAndUpdate(id,{$pull : {reviews : reviewID}});
+    await Review.findByIdAndDelete(reviewID);
+
+    res.redirect(`/listings/${id}`)
 }))
 
 app.all("/{*splat}",(req,res,next)=>{
