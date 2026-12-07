@@ -40,7 +40,7 @@
 
             <div class="col-8 offset-2">
                 <h3>Leave a review</h3>
-                <form action="/listings/<%=listing._id%>/review" method="post" data-bs-validate novalidate
+                <form action="/listings/<%=listing._id%>/reviews" method="post" data-bs-validate novalidate
                     class="needs-validation">
                     <label for="rating" class="form-label">Rating</label>
                     <input class="form-range" type="range" min="1" max="5" id="rating" required name="review[rating]">
