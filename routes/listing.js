@@ -47,6 +47,7 @@ router.post("/",validateListing, wrapAsync(async (req, res, next) => {
     
     let listing = req.body;
     await Listing.insertMany(listing);
+    req.flash("success","New Listing added Succcessfully");
     res.redirect("/listings")
     
 }));
