@@ -57,6 +57,7 @@ router.post("/",validateListing, wrapAsync(async (req, res, next) => {
 router.get("/:id/edit", wrapAsync(async (req, res) => {
     let { id } = req.params;
     const listing = await Listing.findById(id);
+    req.flash("success","Updated Succcessfully");
     res.render("listings/edit.ejs", { listing });
 }));
 
@@ -66,6 +67,7 @@ router.put("/:id",validateListing, wrapAsync(async (req, res) => {
     let { id } = req.params;
     let listing = req.body;
     await Listing.findByIdAndUpdate(id, listing);
+    req.flash("success","Updated Succcessfully");   
     res.redirect(`/listings/${id}`);
 }));
 
@@ -74,6 +76,8 @@ router.put("/:id",validateListing, wrapAsync(async (req, res) => {
 router.delete("/:id",  wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndDelete(id);
+    req.flash("success","Listing deleted Succcessfully");
+
     res.redirect("/listings");
 }));
 
