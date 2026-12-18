@@ -6,3 +6,12 @@
 
     </div>
 <%}%>
+
+<% if(error && error.length){ %>
+    <br>
+    <div class="alert theme-danger col-4 offset-4" role="alert">
+        <%= error %>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+
+    </div>
+<%}%>
