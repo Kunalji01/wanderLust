@@ -1,0 +1,37 @@
+<% layout("/layouts/boilerplate") %>
+
+<body>
+    <div class="d-flex justify-content-center">
+        <div class="row parent-login-box">
+            <div class="col-6 child-login-box">
+                <h2 class="text-center">User Login</h2>
+
+                <form action="/login" method="post" class="needs-validation" novalidate>
+
+                    <div class="mb-3 mt-2">
+                        <label for="username" class="form-label">UserName</label>
+                        <input type="text" id="username" name="username" placeholder="Eg:- Kunal" required class="form-control">
+
+                        <div class="invalid-feedback">
+                            Enter userName.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" name="password" required class="form-control">
+
+                        <div class="invalid-feedback">
+                            Enter a password.
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="btn-solid theme-success">Login</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</body>

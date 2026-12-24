@@ -86,3 +86,23 @@ body{
     padding-left: 0;
     padding-right: 0;
 }
+.parent-login-box{
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    width: 70%;
+}
+.child-login-box{
+    /* border: 2px solid black; */
+    border-radius: 15px;
+    background-color: #ebebeb;
+}
+.child-login-box:hover{
+    box-shadow: 2px 2px 2px 2px rgba(90, 88, 88, 0.39);
+}
+
+.was-validated .form-control:invalid ~ .invalid-feedback {
+    display: block;
+}
