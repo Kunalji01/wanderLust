@@ -1,8 +1,6 @@
-<nav class="navbar sm:navbar-expand bg-2 fg-2 border-bottom border-dark sticky-top"data-bs-theme="light" >
+<nav class="navbar sm:navbar-expand bg-2 fg-2 border-bottom border-dark sticky-top" data-bs-theme="light">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/"><img src="/img/nav-logo.png"
-         alt="WanderLust"
-         ></i>
+        <a class="navbar-brand" href="/"><img src="/img/nav-logo.png" alt="WanderLust"></i>
         </a>
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
             data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
@@ -22,7 +20,17 @@
                     <a class="nav-link" href="/listings/new">Add new Listing</a>
 
                 </div>
+                <div class="nav nav-pills navbar-nav ms-auto">
+                    <% if(!currUser){ %>
+                        <a class="nav-link" href="/signup">Sign Up</a>
+                        <a class="nav-link" href="/login">login</a>
+                    <%}%>
+                    <% if(currUser){ %>
+                        <a class="nav-link" href="/logout">logout</a>
+                    <%}%>
+                </div>
             </div>
         </dialog>
+
     </div>
 </nav>
